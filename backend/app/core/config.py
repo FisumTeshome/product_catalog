@@ -1,5 +1,6 @@
 from functools import lru_cache
 from typing import Literal
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -81,13 +82,27 @@ class Settings(BaseSettings):
     @field_validator("database_url", "test_database_url", mode="before")
     @classmethod
     def normalize_async_pg_url(cls, value: str) -> str:
-        """Accept standard postgresql:// or postgres:// URLs from Render/Neon."""
-        if isinstance(value, str):
-            if value.startswith("postgres://"):
-                return value.replace("postgres://", "postgresql+asyncpg://", 1)
-            if value.startswith("postgresql://") and "+asyncpg" not in value:
-                return value.replace("postgresql://", "postgresql+asyncpg://", 1)
-        return value
+        """Normalize Postgres scheme and libpq SSL params from Render/Neon for asyncpg."""
+        if not isinstance(value, str):
+            return value
+        if value.startswith("postgres://"):
+            value = value.replace("postgres://", "postgresql+asyncpg://", 1)
+        elif value.startswith("postgresql://") and "+asyncpg" not in value:
+            value = value.replace("postgresql://", "postgresql+asyncpg://", 1)
+
+        parts = urlsplit(value)
+        if not parts.query:
+            return value
+
+        params = dict(parse_qsl(parts.query, keep_blank_values=True))
+        sslmode = params.pop("sslmode", None)
+        params.pop("channel_binding", None)
+        if sslmode and "ssl" not in params:
+            if sslmode == "disable":
+                params["ssl"] = "disable"
+            elif sslmode in ("require", "verify-ca", "verify-full", "prefer", "allow"):
+                params["ssl"] = "require"
+        return urlunsplit(parts._replace(query=urlencode(params)))
 
     @property
     def cors_origin_list(self) -> list[str]:

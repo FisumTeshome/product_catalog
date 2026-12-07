@@ -178,13 +178,18 @@ class S3StorageAdapter(BaseStorageAdapter):
     ) -> None:
         self._bucket = bucket_name
         self._public_base_url = public_base_url.rstrip("/")
+        boto_cfg = (
+            BotoConfig(signature_version="s3v4", s3={"addressing_style": "path"})
+            if endpoint_url
+            else BotoConfig(signature_version="s3v4")
+        )
         self._client = boto3.client(
             "s3",
             endpoint_url=endpoint_url or None,
             region_name=region,
             aws_access_key_id=access_key_id,
             aws_secret_access_key=secret_access_key,
-            config=BotoConfig(signature_version="s3v4"),
+            config=boto_cfg,
         )
 
     def create_presigned_upload(
