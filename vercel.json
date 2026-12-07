@@ -1,11 +1,20 @@
 {
-  "version": 2,
-  "builds": [
-    { "src": "build/web/**", "use": "@vercel/static" }
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
+  "rewrites": [
+    {
+      "source": "/((?!assets/|icons/|canvaskit/|favicon\\.ico|favicon\\.png|manifest\\.json|flutter_bootstrap\\.js|flutter\\.js|flutter_service_worker\\.js|main\\.dart\\.js|main\\.dart\\.mjs|version\\.json|.*\\.wasm$).*)",
+      "destination": "/index.html"
+    }
   ],
-  "routes": [
-    { "src": "^/favicon.ico$", "dest": "/favicon.png" },
-    { "src": "^/assets/(.*)$", "dest": "/assets/$1" },
-    { "src": "/(.*)", "dest": "/index.html" }
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "DENY" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+      ]
+    }
   ]
 }
