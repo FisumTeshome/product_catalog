@@ -1,0 +1,60 @@
+name: bazaar_app
+description: "Bazaar — Commercial-grade C2C Classifieds Marketplace (Web, Android, iOS)."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.7.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  flutter_web_plugins:
+    sdk: flutter
+
+  # State management & routing
+  flutter_riverpod: ^2.6.1
+  go_router: ^14.8.1
+
+  # Networking & WebSocket
+  dio: ^5.9.2
+  web_socket_channel: ^3.0.3
+  connectivity_plus: ^6.1.5
+
+  # Models & JSON serialization
+  freezed_annotation: ^2.4.4
+  json_annotation: ^4.9.0
+
+  # Local & Secure Storage
+  flutter_secure_storage: ^9.2.4
+  shared_preferences: ^2.5.5
+
+  # Media & Images (cross-platform client compression on Web, Android, iOS)
+  image_picker: ^1.2.4
+  image: ^4.13.1
+  cached_network_image: ^3.4.1
+
+  # Push Notifications (gated behind ENABLE_FIREBASE dart-define)
+  firebase_core: ^3.15.2
+  firebase_messaging: ^15.2.10
+
+  # UI, Localization & Utilities
+  cupertino_icons: ^1.0.8
+  intl: ^0.20.2
+  url_launcher: ^6.3.3
+  share_plus: ^10.1.4
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+  build_runner: ^2.5.4
+  freezed: ^2.5.8
+  json_serializable: ^6.9.5
+
+flutter:
+  uses-material-design: true
+  generate: true

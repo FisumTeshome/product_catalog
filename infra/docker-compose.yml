@@ -1,0 +1,44 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: bazaar-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-bazaar}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-bazaar_dev_password}
+      POSTGRES_DB: ${POSTGRES_DB:-bazaar}
+    ports:
+      - "${POSTGRES_PORT:-5433}:5432"
+    volumes:
+      - bazaar_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-bazaar} -d ${POSTGRES_DB:-bazaar}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile
+    container_name: bazaar-backend
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    env_file:
+      - ../backend/.env.example
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-bazaar}:${POSTGRES_PASSWORD:-bazaar_dev_password}@postgres:5432/${POSTGRES_DB:-bazaar}
+      STORAGE_BACKEND: local
+      LOCAL_STORAGE_PATH: /app/media
+    ports:
+      - "${API_PORT:-8000}:8000"
+    volumes:
+      - bazaar_media:/app/media
+    profiles:
+      - full
+
+volumes:
+  bazaar_pgdata:
+  bazaar_media:
