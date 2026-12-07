@@ -56,3 +56,6 @@ app/android/local.properties
 *.ipr
 *.iws
 .vscode/
+.vercel/
+.vercel
+.env*

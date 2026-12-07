@@ -1,6 +1,5 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "cleanUrls": true,
   "rewrites": [
     {
       "source": "/((?!assets/|icons/|canvaskit/|favicon\\.ico|favicon\\.png|manifest\\.json|flutter_bootstrap\\.js|flutter\\.js|flutter_service_worker\\.js|main\\.dart\\.js|main\\.dart\\.mjs|version\\.json|.*\\.wasm$).*)",
