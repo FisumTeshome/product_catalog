@@ -5,7 +5,7 @@
 
 A full-stack, multi-platform classifieds marketplace (**Web, Android, and iOS** from one Flutter codebase) powered by a single **Python 3.12 / FastAPI / PostgreSQL** backend. Users create accounts, post items with category-specific attributes and direct-to-storage photos, browse and filter listings with full-text & geospatial search, reveal seller contacts securely on tap, and negotiate in real time via WebSocket chat.
 
-> **Live Web Preview:** https://product-catalog-mauve.vercel.app/  
+> **Live Web Preview:** https://product-catalog-82ik.vercel.app/  
 > **API OpenAPI Docs (local):** `http://localhost:8000/docs`  
 > **Demo Credentials (seeded via `python -m app.seed`):**
 > - **Buyer / Regular User:** `maya.buyer@bazaar.demo` / `Demo1234!`
