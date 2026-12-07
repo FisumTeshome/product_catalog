@@ -125,3 +125,16 @@ async def test_auth_rate_limiting(client: AsyncClient) -> None:
     )
     assert blocked.status_code == 429
     assert blocked.json()["error"]["code"] == "rate_limited"
+
+
+def test_neon_database_url_normalization() -> None:
+    from app.core.config import Settings
+
+    normalized = Settings.normalize_async_pg_url(
+        "postgresql://user:pass@ep-cool-pooler.eu-central-1.aws.neon.tech/neondb"
+        "?sslmode=require&channel_binding=require"
+    )
+    assert normalized == (
+        "postgresql+asyncpg://user:pass@ep-cool-pooler.eu-central-1.aws.neon.tech/neondb"
+        "?ssl=require"
+    )
